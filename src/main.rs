@@ -18,13 +18,11 @@ fn main() {
     if bytes == 0 {
         return Err("EOF detectado sin entrada".into());
     }
-    et limpio = buffer.trim();
+    let limpio = buffer.trim();
 
-if limpio.is_empty() {
-
-return Err("La entrada está vacía o solo tiene espacios".into());
-
-}
+    if limpio.is_empty() {
+        return Err("La entrada está vacía o solo tiene espacios".into());
+    }
     println!("Limpio");
     Ok(())
 }
