@@ -1,28 +1,23 @@
-use std::{
-    fmt::format,
-    io::{self, BufRead, Write},
-};
-
+/*
+La función debe
+Recibir una referencia a un vector de libros.
+Recorrer los libros.
+Mostrar solamente los títulos que tengan más de 5 caracteres.
+Mostrar también la cantidad de caracteres de cada título.
+*/
 fn main() {
-    print!("Escribe algo: ");
-
-    io::stdout()
-        .flush()
-        .map_err(|e| format!("Error al vaciar salida: {e}"))?;
-
-    let mut buffer = String::new();
-    let bytes = io::stdin()
-        .lock()
-        .read_line(&mut buffer)
-        .map_err(|e| format("Error al leer entrada: {e}"));
-    if bytes == 0 {
-        return Err("EOF detectado sin entrada".into());
+    let libros = vec!["Dune", "1984", "Fundacion", "It", "Neuromante", "Solaris"];
+    println!("Estos son los libros {:?}", libros);
+    for libro in libros.iter() {
+        if libro.len() > 5 {
+            println!("{libro} tiene más de 5 caracteres");
+            println!("{libro} tiene {} caracteres", libro.len());
+        }
     }
-    let limpio = buffer.trim();
-
-    if limpio.is_empty() {
-        return Err("La entrada está vacía o solo tiene espacios".into());
-    }
-    println!("Limpio");
-    Ok(())
 }
+
+// pub mostrar_libros_largos(libro:&str){
+
+//     if l
+
+// }
