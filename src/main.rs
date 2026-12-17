@@ -16,7 +16,13 @@ fn main() {
 
     let libro_imprimido = devolver_libro_mediante_titulo(String::from("Libro 1"), &libros);
 
-    println!("{:#?}", libro_imprimido)
+    println!("{:#?}", libro_imprimido);
+
+    let entrada_titulo_libro = escribir_titulo();
+
+    if validar_existe_libro(entrada_titulo_libro, &libros) && !libros.is_empty() {
+        devolver_libro_mediante_titulo(entrada_titulo_libro, &libros);
+    }
 }
 
 #[derive(Debug)]
