@@ -1,6 +1,9 @@
+use std::iter;
+
 fn main() {
-    println!("\n     Nivel 9: Modificar Libros con Option<&mut Libro>");
-    println!("========================================================\n");
+    println!("\n==========================================================");
+    println!("     Nivel 9: Modificar Libros con Option<&mut Libro>");
+    println!("==========================================================\n");
 
     println!("Vector de libros en bruto:\n");
 
@@ -10,6 +13,10 @@ fn main() {
         estado: EstadoLibro::Disponible,
     }];
     println!("{:#?}", libros);
+
+    let libro_imprimido = devolver_libro_mediante_titulo(String::from("Libro 1"), &libros);
+
+    println!("{:#?}", libro_imprimido)
 }
 
 #[derive(Debug)]
@@ -24,4 +31,40 @@ enum EstadoLibro {
     Disponible,
     Prestado,
     Desconocido,
+}
+
+fn validar_existe_libro(titulo_libro: String, libros_donde_buscar: &[Libro]) -> bool {
+    for libro_buscado in libros_donde_buscar.iter() {
+        if titulo_libro == libro_buscado.titulo {
+            return match libro_buscado.estado {
+                EstadoLibro::Disponible => true,
+                EstadoLibro::Prestado => false,
+                EstadoLibro::Desconocido => false,
+            };
+        }
+    }
+    false
+}
+
+fn escribir_titulo() -> String {
+    let mut entrada_titulo = String::new();
+
+    std::io::stdin()
+        .read_line(&mut entrada_titulo)
+        .expect("La entrada no se ha podido procesar");
+
+    entrada_titulo.trim().to_string()
+}
+
+fn devolver_libro_mediante_titulo(
+    titulo_del_libro: String,
+    biblioteca: &[Libro],
+) -> Option<&Libro> {
+    for iter_libro in biblioteca {
+        if iter_libro.titulo == titulo_del_libro {
+            let el_libro = iter_libro;
+            return Some(el_libro);
+        };
+    }
+    None
 }
