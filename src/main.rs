@@ -1,27 +1,48 @@
-use std::iter;
-
 fn main() {
     println!("\n==========================================================");
     println!("     Nivel 9: Modificar Libros con Option<&mut Libro>");
     println!("==========================================================\n");
 
-    println!("Vector de libros en bruto:\n");
+    // println!("Vector de libros en bruto:\n");
 
-    let libros = vec![Libro {
-        titulo: String::from("Libro 1"),
-        paginas: 100,
-        estado: EstadoLibro::Disponible,
-    }];
-    println!("{:#?}", libros);
-
-    let libro_imprimido = devolver_libro_mediante_titulo(String::from("Libro 1"), &libros);
-
-    println!("{:#?}", libro_imprimido);
+    let mut libros = vec![
+        Libro {
+            titulo: String::from("Libro 1"),
+            paginas: 100,
+            estado: EstadoLibro::Disponible,
+        },
+        Libro {
+            titulo: String::from("Libro 2"),
+            paginas: 202,
+            estado: EstadoLibro::Prestado,
+        },
+        Libro {
+            titulo: String::from("Libro 3"),
+            paginas: 303,
+            estado: EstadoLibro::Desconocido,
+        },
+        Libro {
+            titulo: String::from("Libro 4"),
+            paginas: 404,
+            estado: EstadoLibro::Disponible,
+        },
+    ];
+    // println!("{:#?}", libros);
 
     let entrada_titulo_libro = escribir_titulo();
 
-    if validar_existe_libro(entrada_titulo_libro, &libros) && !libros.is_empty() {
-        devolver_libro_mediante_titulo(entrada_titulo_libro, &libros);
+    if validar_existe_libro(&entrada_titulo_libro, &libros) {
+        let resultado_del_libro = devolver_libro_mediante_titulo(entrada_titulo_libro, &libros);
+
+        match resultado_del_libro {
+            Some(libro) => println!(
+                "Se encontro el libro \"{}\" con {} paginas",
+                libro.titulo, libro.paginas
+            ),
+            None => println!("No es un valor valido: \"None\""),
+        };
+    } else {
+        println!("El estado del libro no permite acceder a la información")
     }
 }
 
@@ -39,9 +60,9 @@ enum EstadoLibro {
     Desconocido,
 }
 
-fn validar_existe_libro(titulo_libro: String, libros_donde_buscar: &[Libro]) -> bool {
+fn validar_existe_libro(titulo_libro: &String, libros_donde_buscar: &[Libro]) -> bool {
     for libro_buscado in libros_donde_buscar.iter() {
-        if titulo_libro == libro_buscado.titulo {
+        if titulo_libro == &libro_buscado.titulo {
             return match libro_buscado.estado {
                 EstadoLibro::Disponible => true,
                 EstadoLibro::Prestado => false,
@@ -73,4 +94,8 @@ fn devolver_libro_mediante_titulo(
         };
     }
     None
+}
+
+fn modificar_libro() -> () {
+    ()
 }
