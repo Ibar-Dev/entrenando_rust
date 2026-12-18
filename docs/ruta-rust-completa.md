@@ -812,14 +812,15 @@ Modificar un libro existente mediante una referencia mutable.
 
 Requisitos:
 
-Mantener struct Libro, enum EstadoLibro y Vec<Libro>.
-Crear buscar_libro_mut().
-Recibir &mut [Libro] y un título.
-Buscar utilizando for.
-Devolver Some(&mut Libro) o None.
-Desde main(), utilizar match.
-Si existe, cambiar su estado a Prestado.
-Mostrar el vector actualizado.
+- Mantener struct Libro, enum EstadoLibro y Vec<Libro>.
+
+- Crear buscar_libro_mut().
+  Recibir &mut [Libro] y un título.
+- Buscar utilizando for.
+- Devolver Some(&mut Libro) o None.
+- Desde main(), utilizar match.
+- Si existe, cambiar su estado a Prestado.
+- Mostrar el vector actualizado.
 
 Restricciones:
 ✅ Utilizar Option<&mut Libro>, for y match.

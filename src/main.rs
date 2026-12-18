@@ -4,8 +4,13 @@ fn main() {
     println!("==========================================================\n");
 
     // println!("Vector de libros en bruto:\n");
+    let mut libro_99 = Libro {
+        titulo: String::from("Libro 99"),
+        paginas: 999,
+        estado: EstadoLibro::Disponible,
+    };
 
-    let mut libros = vec![
+    let libros = vec![
         Libro {
             titulo: String::from("Libro 1"),
             paginas: 100,
@@ -96,6 +101,4 @@ fn devolver_libro_mediante_titulo(
     None
 }
 
-fn modificar_libro() -> () {
-    ()
-}
+fn buscar_libro_mut(biblioteca: &mut [Libro], titulo: &str) -> Option<&mut Libro> {}
