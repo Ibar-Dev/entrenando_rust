@@ -3,9 +3,9 @@ fn main() {
     println!("         Nivel 11: Buscar libros con .position()");
     println!("==========================================================\n");
 
-    println!("Vector de libros:\n");
+    println!("Vector de libros en bruto:\n");
 
-    let libros = vec![
+    let libros = [
         Libro {
             titulo: String::from("Libro 1"),
             paginas: 101,
@@ -22,7 +22,9 @@ fn main() {
             estado: EstadoLibro::Desconocido,
         },
     ];
+    println!("{:#?}\n", libros);
 
+    println!("Vector de libros:");
     for (indice_iter_libro, iter_libro) in libros.iter().enumerate() {
         println!(
             "Position: {} - Titulo: {} - Páginas: {} - Estado: {:?}",
