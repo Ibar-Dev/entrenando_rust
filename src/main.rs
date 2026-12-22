@@ -1,5 +1,3 @@
-use std::{iter, ops::Index};
-
 fn main() {
     println!("\n==========================================================");
     println!("       Nivel 10: Eliminar libros con Vec::remove()");
