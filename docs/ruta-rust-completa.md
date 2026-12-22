@@ -833,3 +833,67 @@ Estado actualizado: Prestado
 Novedad: Utilizar &mut Libro para modificar un libro sin copiarlo.
 
 ================================================================
+
+Nivel 10: Eliminar libros con Vec::remove()
+Aprender
+Vec::remove().
+Índices de un vector.
+Modificación de un Vec<Libro>.
+Objetivo
+Buscar un libro por su título, obtener su índice y eliminarlo de la biblioteca.
+
+Requisitos
+Mantener struct Libro, enum EstadoLibro y Vec<Libro>.
+Crear una función llamada eliminar_libro().
+Recibir:
+biblioteca: &mut Vec<Libro>: vector que puedes modificar.
+titulo: &str: título del libro que quieres eliminar.
+
+Recorrer la biblioteca utilizando for.
+Comparar el título recibido con el título de cada libro.
+Si encuentras el libro, obtener su índice y eliminarlo utilizando remove().
+Devolver:
+true si el libro fue eliminado.
+false si el libro no existe.
+Desde main(), mostrar el resultado y la biblioteca actualizada.
+Restricciones
+✅ Utilizar for, remove() y bool.
+
+❌ No utilizar clone(), unwrap(), retain(), filter() ni position().
+
+Resultado esperado
+INPUT:
+Libro 2
+
+OUTPUT:
+Libro eliminado: Libro 2
+
+Biblioteca actualizada:
+Libro 1
+Libro 3
+Libro 4
+
+Si no existe:
+
+Libro no encontrado
+Pista de código
+La función tendrá esta estructura:
+
+fn eliminar_libro(biblioteca: &mut Vec<Libro>, titulo: &str) -> bool {
+// Tu implementación
+}
+Concepto nuevo: remove()
+
+biblioteca.remove(1);
+
+Esta instrucción elimina el elemento situado en el índice 1, es decir, el segundo elemento del vector.
+
+Recuerda que los índices comienzan en 0.
+
+Importante:
+
+remove() elimina por índice, no por título.
+Debes encontrar primero el índice del libro que buscas.
+remove() modifica el vector original y devuelve el elemento eliminado.
+
+================================================================
