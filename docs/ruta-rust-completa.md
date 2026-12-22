@@ -217,6 +217,8 @@ No modificar el vector recibido.
 
 # ================================================================
 
+# ================================================================
+
 Nivel 1: Acumuladores
 Hasta ahora has contado.
 
@@ -239,6 +241,8 @@ Suma = 100
 
 # ================================================================
 
+# ================================================================
+
 Nivel 2: Buscar el máximo
 
 Después de sumar:
@@ -253,6 +257,8 @@ Ejemplo:
 [5, 18, 3, 42, 11]
 
 Resultado: 42
+
+# ================================================================
 
 # ================================================================
 
@@ -290,6 +296,8 @@ Restricciones:
 
 # ================================================================
 
+# ================================================================
+
 Fase 1: impl y métodos (Prioridad máxima)
 
 Aprende:
@@ -324,7 +332,7 @@ Esto es Rust real.
 
 # ================================================================
 
-================================================================
+# ================================================================
 
 Nivel 1: Enum
 
@@ -353,7 +361,9 @@ Disponible
 Prestado
 Perdido
 
-================================================================
+# ================================================================
+
+# ================================================================
 
 Nivel 2: Enum dentro de Struct
 
@@ -380,7 +390,9 @@ Libro 1 -> Disponible
 Libro 2 -> Prestado
 Libro 3 -> Perdido
 
-================================================================
+# ================================================================
+
+# ================================================================
 
 Nivel 3: Match
 
@@ -408,7 +420,9 @@ Restricciones:
 ❌ No usar strings para comparar estados
 ✅ Usar match
 
-================================================================
+# ================================================================
+
+# ================================================================
 
 Nivel 4: Métodos + Match
 
@@ -436,7 +450,9 @@ Dune -> Disponible
 Narnia -> Prestado
 Eragon -> Perdido
 
-================================================================
+# ================================================================
+
+# ================================================================
 
 Nivel 5: Enum con Datos
 
@@ -469,7 +485,9 @@ Libro: Libro 3
 Extra:
 Prepararte para entender Option<T> y Result<T, E>.
 
-================================================================
+# ================================================================
+
+# ================================================================
 
 Nivel 6: Métodos que Devuelven bool
 
@@ -605,7 +623,9 @@ porque ambos conceptos responden a la misma pregunta:
 
 "¿Existe algo o no existe?"
 
-================================================================
+# ================================================================
+
+# ================================================================
 
 Filtrar Libros Disponibles
 
@@ -645,7 +665,9 @@ Posteriormente recorrer una colección de libros y mostrar únicamente aquellos 
 
 ---
 
-================================================================
+# ================================================================
+
+# ================================================================
 
 Nivel 7: Option<T>
 
@@ -747,7 +769,9 @@ o
 None
 pero todavía no.
 
-================================================================
+# ================================================================
+
+# ================================================================
 
 Nivel 8: Buscar Libros con Option<&Libro>
 
@@ -801,7 +825,10 @@ Restricciones:
 ❌ No utilizar unwrap().
 ❌ No utilizar filter() ni find().
 
-================================================================
+# ================================================================
+
+# ================================================================
+
 Nivel 9: Modificar Libros con Option<&mut Libro>
 
 Aprender:
@@ -832,7 +859,9 @@ Estado actualizado: Prestado
 
 Novedad: Utilizar &mut Libro para modificar un libro sin copiarlo.
 
-================================================================
+# ================================================================
+
+# ================================================================
 
 Nivel 10: Eliminar libros con Vec::remove()
 Aprender
@@ -896,4 +925,94 @@ remove() elimina por índice, no por título.
 Debes encontrar primero el índice del libro que buscas.
 remove() modifica el vector original y devuelve el elemento eliminado.
 
-================================================================
+# ================================================================
+
+# ================================================================
+
+Nivel 11: Buscar libros con .position()
+
+Objetivo: Aprender a encontrar la posición de un libro sin utilizar un bucle for explícito.
+
+Hasta ahora utilizabas:
+
+for (indice, libro) in biblioteca.iter().enumerate() {
+if libro.titulo == titulo {
+// Encontrado
+}
+}
+
+Rust ofrece otra manera de hacerlo:
+
+.iter().position()
+
+1. ¿Qué hace .position()?
+
+Busca el primer elemento que cumple una condición y devuelve su posición.
+
+Su resultado es:
+
+Option<usize>
+
+Por ejemplo:
+
+Some(0) significa que encontró el elemento en la posición 0.
+Some(2) significa que lo encontró en la posición 2.
+None significa que no encontró ningún elemento. 2. Tu ejercicio
+
+Implementa esta función:
+
+fn buscar_posicion(biblioteca: &[Libro], titulo: &str) -> Option<usize> {
+// Tu código
+}
+
+Requisitos:
+
+Recibir una biblioteca y un título.
+Utilizar .iter().position() para buscar el libro.
+Devolver Some(indice) si existe.
+Devolver None si no existe.
+No utilizar for, while ni unwrap(). 3. Entrada y salida esperadas
+
+Utiliza tu biblioteca actual de tres libros.
+
+Prueba 1:
+
+Entrada:
+
+buscar_posicion(&libros, "Libro 2")
+
+Salida:
+
+Some(1)
+
+Prueba 2:
+
+Entrada:
+
+buscar_posicion(&libros, "Libro 99")
+
+Salida:
+
+None
+
+4. Una pista
+
+La estructura que necesitas es:
+
+biblioteca.iter().position(|libro| {
+// Condición que debe cumplir el libro
+})
+
+|libro| representa cada elemento que .position() examina.
+
+La condición debe producir un bool.
+
+Tu misión: completar únicamente buscar_posicion().
+
+No necesitas modificar tus estructuras Libro ni EstadoLibro.
+
+Cuando me pases tu intento, evaluaré qué porcentaje del nivel 11 has conseguido, sin exigirte mejoras innecesarias.
+
+# ================================================================
+
+# ================================================================
